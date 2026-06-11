@@ -1,13 +1,170 @@
-# Legal Request Intake
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Request Intake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --violet:#7c3aed; --violet-deep:#5b21b6; --bg:#faf9fc; --card:#fff;
+    --ink:#211d2e; --muted:#6f6a80; --line:#e6e2f0; --red:#b91c1c; --amber:#b45309; --green:#15803d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; font-size:15.5px; line-height:1.55;}
+  .wrap{max-width:760px; margin:0 auto; padding:48px 24px 96px;}
+  .kicker{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--violet);}
+  h1{font-family:'Merriweather',Georgia,serif; font-weight:900; font-size:clamp(30px,5.5vw,42px); line-height:1.12; margin:10px 0 12px;}
+  .sub{color:var(--muted); max-width:60ch; margin-bottom:30px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:16px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-weight:600; font-size:14px; margin-bottom:6px;}
+  .hint{color:var(--muted); font-weight:400; font-size:13px;}
+  input[type=text], input[type=date], select, textarea{width:100%; border:1.5px solid var(--line); border-radius:8px; padding:10px 12px; font-family:'Inter',sans-serif; font-size:15px; background:#fff; color:var(--ink);}
+  textarea{min-height:110px; resize:vertical;}
+  input:focus, select:focus, textarea:focus{outline:2px solid var(--violet); outline-offset:1px; border-color:var(--violet);}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:560px){.row{grid-template-columns:1fr;}}
+  .pills{display:flex; gap:8px; flex-wrap:wrap;}
+  .pill{border:1.5px solid var(--line); border-radius:999px; padding:7px 16px; cursor:pointer; font-size:14px; background:#fff; user-select:none;}
+  .pill.sel{background:var(--violet-deep); border-color:var(--violet-deep); color:#fff;}
+  .triage{border-left:4px solid var(--violet); background:#f5f1fd; border-radius:8px; padding:14px 16px; font-size:14px; margin-top:6px; display:none;}
+  .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;}
+  .actions button{border:1.5px solid var(--violet-deep); border-radius:8px; padding:11px 20px; font-weight:600; font-size:14px; cursor:pointer; background:transparent; color:var(--violet-deep);}
+  .actions button.primary{background:var(--violet-deep); color:#fff;}
+  .out{display:none; margin-top:22px;}
+  .out h2{font-family:'Merriweather',Georgia,serif; font-size:19px; margin-bottom:10px;}
+  pre{background:#211d2e; color:#efeafe; border-radius:10px; padding:18px; font-family:'IBM Plex Mono',monospace; font-size:13px; white-space:pre-wrap; line-height:1.6;}
+  .footnote{margin-top:42px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:13.5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kicker">For business teams requesting legal support</span>
+  <h1>Legal Request Intake</h1>
+  <p class="sub">A complete request gets a faster answer. This form asks for what legal actually needs on day one, so the matter starts moving instead of starting with three rounds of clarifying emails.</p>
 
-A structured intake form for business teams requesting legal support. It asks for what legal actually needs on day one — context, counterparty, value, deadline, history, documents — and generates a clean request summary to paste into an email.
+  <div class="card">
+    <div class="row">
+      <div class="field"><label>Your name</label><input type="text" id="name" placeholder="e.g. Tan Wei Ling"></div>
+      <div class="field"><label>Business unit / team</label><input type="text" id="unit" placeholder="e.g. Commercial, APAC"></div>
+    </div>
+    <div class="field">
+      <label>Type of request</label>
+      <div class="pills" id="typePills"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Counterparty <span class="hint">(if any)</span></label><input type="text" id="party" placeholder="e.g. Acme Pte Ltd"></div>
+      <div class="field"><label>Deal or contract value <span class="hint">(estimate is fine)</span></label><input type="text" id="value" placeholder="e.g. SGD 250,000 / not applicable"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Business deadline</label><input type="date" id="deadline"></div>
+      <div class="field">
+        <label>Urgency</label>
+        <select id="urgency">
+          <option value="">Select…</option>
+          <option>Routine — within normal turnaround</option>
+          <option>Priority — blocks work this week</option>
+          <option>Urgent — regulatory, dispute, or signing deadline</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>What do you need, and what is the business context? <span class="hint">Two or three sentences: what you are trying to achieve, not just the document you want.</span></label>
+      <textarea id="desc" placeholder="e.g. We want to appoint a reseller in Vietnam for product line X. Target launch is Q3. We have their draft agreement and want it reviewed before a call next Thursday."></textarea>
+    </div>
+    <div class="field">
+      <label>What has already happened? <span class="hint">Drafts exchanged, terms agreed verbally, prior advice, related contracts.</span></label>
+      <textarea id="history" style="min-height:80px" placeholder="e.g. Their first draft is attached to my email of 3 June. Commercial terms agreed in principle; nothing signed."></textarea>
+    </div>
+    <div class="field">
+      <label>Documents you will attach when sending this</label>
+      <input type="text" id="docs" placeholder="e.g. Counterparty draft, term sheet, prior NDA">
+    </div>
+    <div class="triage" id="triage"></div>
+  </div>
 
-Includes light triage: urgent matters, disputes, and possible data breaches trigger immediate guidance (preserve documents, notification clocks, escalation route).
+  <div class="actions">
+    <button class="primary" onclick="generate()">Generate request summary</button>
+    <button onclick="copyOut()" id="copyBtn" style="display:none">Copy to clipboard</button>
+    <button onclick="resetAll()">Clear form</button>
+  </div>
 
-**The premise:** intake discipline is the cheapest legal-ops win there is. The quality of the question determines the speed of the answer.
+  <div class="out" id="out">
+    <h2>Send this to your legal team</h2>
+    <pre id="summary"></pre>
+  </div>
 
-## Run it
+  <p class="footnote">Built by Jean Gan · Intake discipline is the cheapest legal-ops win there is: the quality of the question determines the speed of the answer.</p>
+</div>
 
-Open `index.html` in any browser, or enable GitHub Pages on this repository (Settings → Pages → deploy from `main`) to host it live. No build step, no dependencies, nothing is stored or transmitted.
+<script>
+const TYPES = ["Contract review","New contract / template","NDA","Regulatory / compliance query","Dispute or claim","Data protection","Employment","Corporate / governance","Other"];
+let selType = "";
 
-Built by [Jean Gan](https://github.com/JGKC-letsgo).
+const pillsRoot = document.getElementById("typePills");
+TYPES.forEach(t=>{
+  const el = document.createElement("span");
+  el.className="pill"; el.textContent=t;
+  el.onclick=()=>{ selType=t; document.querySelectorAll(".pill").forEach(p=>p.classList.remove("sel")); el.classList.add("sel"); triage(); };
+  pillsRoot.appendChild(el);
+});
+
+document.getElementById("urgency").addEventListener("change", triage);
+
+function triage(){
+  const t = document.getElementById("triage");
+  const urgent = document.getElementById("urgency").value.startsWith("Urgent");
+  let msgs=[];
+  if(urgent) msgs.push("Marked urgent: send this directly to your legal contact and flag it in the subject line, do not leave it in a queue.");
+  if(selType==="Dispute or claim") msgs.push("Dispute matters: preserve all related documents and correspondence now, and do not communicate with the counterparty about the issue until legal has responded.");
+  if(selType==="Data protection") msgs.push("If this involves a possible data breach, note that statutory notification clocks may already be running. Treat as urgent.");
+  if(msgs.length){ t.style.display="block"; t.innerHTML = msgs.map(m=>"&#9650; "+m).join("<br><br>"); }
+  else t.style.display="none";
+}
+
+function val(id){ return document.getElementById(id).value.trim(); }
+
+function generate(){
+  const required = [["name","your name"],["unit","your business unit"],["desc","the description of what you need"]];
+  for(const [id,label] of required){ if(!val(id)){ alert("Please complete "+label+"."); return; } }
+  if(!selType){ alert("Please select the type of request."); return; }
+  const lines = [
+    "LEGAL REQUEST — "+selType.toUpperCase(),
+    "Submitted: "+new Date().toISOString().slice(0,10),
+    "",
+    "Requester:      "+val("name")+" ("+val("unit")+")",
+    "Counterparty:   "+(val("party")||"None / not applicable"),
+    "Value:          "+(val("value")||"Not stated"),
+    "Deadline:       "+(val("deadline")||"Not stated"),
+    "Urgency:        "+(val("urgency")||"Not stated"),
+    "",
+    "REQUEST AND BUSINESS CONTEXT",
+    val("desc"),
+    "",
+    "BACKGROUND TO DATE",
+    val("history")||"None provided.",
+    "",
+    "DOCUMENTS ATTACHED",
+    val("docs")||"None listed."
+  ];
+  document.getElementById("summary").textContent = lines.join("\n");
+  document.getElementById("out").style.display="block";
+  document.getElementById("copyBtn").style.display="inline-block";
+  document.getElementById("out").scrollIntoView({behavior:"smooth"});
+}
+function copyOut(){
+  navigator.clipboard.writeText(document.getElementById("summary").textContent).then(()=>alert("Request summary copied. Paste it into your email to legal."));
+}
+function resetAll(){
+  if(!confirm("Clear the form?")) return;
+  document.querySelectorAll("input,textarea,select").forEach(e=>e.value="");
+  selType=""; document.querySelectorAll(".pill").forEach(p=>p.classList.remove("sel"));
+  document.getElementById("out").style.display="none";
+  document.getElementById("copyBtn").style.display="none";
+  document.getElementById("triage").style.display="none";
+}
+</script>
+</body>
+</html>
